@@ -83,7 +83,7 @@ render_head('Creer un compte');
         </div>
         <div>
             <label class="text-sm font-medium">Email</label>
-            <input type="email" name="email"  class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" required>
+            <input  name="email"  class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" required>
         </div>
         <div>
             <label class="text-sm font-medium">Mot de passe</label>
@@ -97,34 +97,5 @@ render_head('Creer un compte');
     </form>
 </section>
 
-<section class="max-w-xl mx-auto mt-6 bg-white border border-slate-200 rounded-2xl p-6 md:p-8">
-    <h2 class="text-xl font-bold">Test XSS (simulation pedagogique)</h2>
-    <p class="text-sm text-slate-600 mt-1">Entrez un payload pour voir la difference entre affichage brut (dangereux) et affichage securise.</p>
-
-    <form method="get" class="mt-4 space-y-3">
-        <div>
-            <label class="text-sm font-medium">Payload XSS de test</label>
-            <input name="xss_test" value="<?= htmlspecialchars((string) ($_GET['xss_test'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" placeholder="Ex: &lt;script&gt;alert(1)&lt;/script&gt;">
-        </div>
-        <button type="submit" class="rounded-xl bg-amber-500 text-white px-4 py-2 text-sm font-semibold">Tester le payload</button>
-    </form>
-
-    <?php if (isset($_GET['xss_test']) && $_GET['xss_test'] !== ''): ?>
-        <?php $xss_payload = (string) $_GET['xss_test']; ?>
-        <div class="mt-5 space-y-4">
-            <div class="p-4 rounded-xl border border-red-300 bg-red-50">
-                <p class="text-sm font-semibold text-red-800">❌ Affichage brut (NON execute, montre comme code)</p>
-                <pre class="mt-2 text-xs text-red-900 overflow-x-auto bg-white p-2 rounded border border-red-200"><?= htmlspecialchars($xss_payload, ENT_QUOTES, 'UTF-8') ?></pre>
-                <p class="text-xs text-red-700 mt-2">Si ce code etait affiche directement en HTML, il s'executerait.</p>
-            </div>
-
-            <div class="p-4 rounded-xl border border-emerald-300 bg-emerald-50">
-                <p class="text-sm font-semibold text-emerald-800">✓ Affichage securise (echappement HTML)</p>
-                <p class="mt-2 text-sm text-emerald-900"><?= htmlspecialchars($xss_payload, ENT_QUOTES, 'UTF-8') ?></p>
-                <p class="text-xs text-emerald-700 mt-2">Grace a htmlspecialchars(), le contenu est affiche comme du texte brut.</p>
-            </div>
-        </div>
-    <?php endif; ?>
-</section>
 
 <?php render_footer();

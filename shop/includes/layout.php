@@ -22,7 +22,7 @@ function render_head(string $title): void
     echo '<div class="flex items-center gap-3">';
 
     if (is_logged_in()) {
-        $name = htmlspecialchars((string) current_user()['full_name'], ENT_QUOTES, 'UTF-8');
+        $name = current_user()['full_name'];
         echo '<span class="text-sm text-slate-600">Bonjour, ' . $name . '</span>';
         echo '<a href="dashboard.php" class="px-3 py-2 rounded-lg bg-slate-900 text-white text-sm">Espace vendeur</a>';
         echo '<a href="logout.php" class="px-3 py-2 rounded-lg border border-slate-300 text-sm">Deconnexion</a>';
@@ -47,9 +47,6 @@ function render_head(string $title): void
 function render_footer(): void
 {
     echo '</main>';
-    echo '<footer class="border-t border-slate-200 bg-white">';
-    echo '<div class="max-w-6xl mx-auto px-4 py-6 text-sm text-slate-500">MiniShop en PHP + SQLite + Tailwind CSS</div>';
-    echo '</footer>';
     echo '</body>';
     echo '</html>';
 }
